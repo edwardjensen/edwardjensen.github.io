@@ -15,6 +15,9 @@ exclude:
   - package.json
   - postcss.config.mjs
   - '*.code-workspace'
+  - AGENTS.md
+  - CLAUDE.md
+  - scripts/
 
 collections:
   homepage:

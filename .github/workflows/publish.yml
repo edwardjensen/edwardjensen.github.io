@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
 
@@ -29,21 +29,19 @@ jobs:
           curl -o _data/microphotos.json https://micro.edwardjensen.net/photos/index.json
 
       - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1.346.0
         with:
-          ruby-version: '3.4.1'
+          # Ruby's version comes from .ruby-version.
           bundler-cache: true
 
       - name: Setup Node
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '22.x'
+          node-version: '26.x'
           # cache: 'npm'
 
-      - name: Install dependencies
+      - name: Install Node dependencies (the gems come from setup-ruby's bundler-cache)
         run: |
-          gem install bundler
-          bundle install
           npm ci --omit=dev
       
       - name: Build site
@@ -51,7 +49,7 @@ jobs:
           JEKYLL_ENV=production bundle exec jekyll build
 
       - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./_site
