@@ -1,0 +1,11 @@
+---
+order: 20
+section_title: "Elsewhere"
+status: live
+---
+
+<ul class="flex flex-wrap gap-x-6 gap-y-2 font-sans text-lg">
+{% for link in site.data.weblinks %}
+<li><a href="{{ link.url }}"{% if link.rel %} rel="{{ link.rel }}"{% endif %}>{{ link.name }}</a></li>
+{% endfor %}
+</ul>
