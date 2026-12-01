@@ -2,7 +2,7 @@
 
 > **Standing instruction: keep this file current.** It describes this repo **as it is now**, in one file. Every change that alters what's written here updates it **in the same PR**; a stale spec is a bug, so if you find it wrong, fix it before continuing. Unbuilt things are marked *(planned)*. Lessons go in as rules, in the PR that learned them.
 
-**Last updated:** 2026-12-01 (restyled in the edwardjensen.net v15 design language with self-hosted fonts and no CDNs; the photos section and its dead feed removed, so the publish works again; `modal.html`, `_redirects` and the get-in-touch draft removed. Earlier the same day: retrofitted to github-baselines v16: this spec, the `ci` check, Dependabot for Actions, npm and bundler, the GitHub rules as code; every dependency brought to its latest release: Ruby 4.0, Node 26, the gems, Tailwind 4.3 and the Actions, pinned by SHA; the repo's own docs and scripts kept out of the site)
+**Last updated:** 2026-12-01 (`.github/copilot-instructions.md` retired; it and the two unused release-tag rulesets are listed in `.baseline-skip`. Earlier the same day: restyled in the edwardjensen.net v15 design language with self-hosted fonts and no CDNs; the photos section and its dead feed removed, so the publish works again; `modal.html`, `_redirects` and the get-in-touch draft removed. Earlier the same day: retrofitted to github-baselines v16: this spec, the `ci` check, Dependabot for Actions, npm and bundler, the GitHub rules as code; every dependency brought to its latest release: Ruby 4.0, Node 26, the gems, Tailwind 4.3 and the Actions, pinned by SHA; the repo's own docs and scripts kept out of the site)
 
 ## What edwardjensen.github.io is
 
@@ -76,6 +76,8 @@ No tests: the page is checked by building it and looking at it, at phone (390px)
 ## Rules specific to this repo
 
 - **Issues and the board:** this repo's own work goes in its issues (working agreement §3 says where everything else goes); the project board is *Homelab*.
+- **No Copilot instructions file:** `.github/copilot-instructions.md` was retired on 2026-12-01 and is listed in `.baseline-skip`, so a `--seed` sync doesn't bring it back. Claude Code reads this file, and other agents read `AGENTS.md`, which points here. Instructions for any tool go in this file, not in a tool-specific copy.
+- **No release-tag rulesets:** nothing here is tagged as a release, so `.baseline-skip` also lists `release-tags-create.json` and `release-tags-immutable.json`; "Protect main" is the repo's only ruleset.
 - **`gh-pages` is build output**, written only by `publish.yml`; never edit or branch from it. The "Protect main" ruleset covers `main` only, so the workflow can push there.
 - **The design follows edwardjensen.net.** Colour values, typefaces and text roles are copied from the site's current design language (its `src/styles/global.css`); when the site's tokens change, change them here. Fonts are self-hosted, never loaded from a CDN, and only the faces the page uses are vendored.
 - **A new section** is a `.html` file (not `.md`, so kramdown leaves its markup alone) in `_homepage/` with `order`, `status` and `section_title`; set `status: draft` to see it in development without publishing it.
