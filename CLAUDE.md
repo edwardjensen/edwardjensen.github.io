@@ -2,7 +2,7 @@
 
 > **Standing instruction: keep this file current.** It describes this repo **as it is now**, in one file. Every change that alters what's written here updates it **in the same PR**; a stale spec is a bug, so if you find it wrong, fix it before continuing. Unbuilt things are marked *(planned)*. Lessons go in as rules, in the PR that learned them.
 
-**Last updated:** 2026-12-01 (retrofitted to github-baselines v16: this spec, the `ci` check, Dependabot for Actions, npm and bundler, the GitHub rules as code; `publish.yml`'s actions pinned by SHA)
+**Last updated:** 2026-12-01 (retrofitted to github-baselines v16: this spec, the `ci` check, Dependabot for Actions, npm and bundler, the GitHub rules as code; every dependency brought to its latest release: Ruby 4.0, Node 26, the gems, Tailwind 4.3 and the Actions, pinned by SHA; the repo's own docs and scripts kept out of the site)
 
 ## What edwardjensen.github.io is
 
@@ -24,7 +24,7 @@ Eddie's one-page personal landing page at <https://edwardjensen.github.io>: a sh
 | Ruby | from `.ruby-version` |
 | Site generator | Jekyll (`Gemfile`, `Gemfile.lock`), with `jekyll-postcss-v2` and `jekyll-seo-tag` |
 | CSS | Tailwind CSS 4 through PostCSS (`package.json`, `postcss.config.mjs`) |
-| Node | 22, set in `publish.yml` |
+| Node | 26 (the current LTS), set in `publish.yml` |
 | Hosting | GitHub Pages, legacy branch source: `gh-pages`, `/` |
 
 Not an app: none of `.baseline/app-development.md` applies, and nothing here is hosted on the homelab platform.
@@ -60,7 +60,7 @@ JEKYLL_ENV=production bundle exec jekyll build
 ## CI/CD
 
 - **`ci`** (`ci.yml`, on pull requests): gitleaks over the whole history, ShellCheck when a shell script changes, and the baseline's docs, Dependabot-coverage and repo-rules checks. It doesn't build the site.
-- **`publish.yml`** (push to `main`, daily schedule, manual): writes `_data/buildinfo.yml`, fetches the three feeds, builds with `JEKYLL_ENV=production` and pushes `_site` to `gh-pages` with `GITHUB_TOKEN` (hence `contents: write`). A failed fetch fails the run, and the live site stays at the last good build.
+- **`publish.yml`** (push to `main`, daily schedule, manual): installs the gems through setup-ruby's `bundler-cache` and the npm packages with `npm ci --omit=dev`, writes `_data/buildinfo.yml`, fetches the three feeds, builds with `JEKYLL_ENV=production` and pushes `_site` to `gh-pages` with `GITHUB_TOKEN` (hence `contents: write`). A failed fetch fails the run, and the live site stays at the last good build.
 - **Dependabot** keeps the Actions, npm and bundler dependencies current. Bumped by hand: `.ruby-version`, the Node version in `publish.yml`, and the gitleaks and ShellCheck versions and checksums in `ci.yml`.
 
 ## Testing
@@ -71,13 +71,13 @@ No tests: the page is checked by building it and looking at it. `ci` checks only
 
 - `micro.edwardjensen.net` doesn't resolve, so every publish fails at the photos fetch until the feed returns or the section and its fetch are removed.
 - `_redirects` is Netlify/Cloudflare Pages syntax; GitHub Pages ignores it, so the short URLs in `_data/redirects.yml` don't redirect.
-- `publish.yml` runs `actions/checkout` v4, `actions/setup-node` v2 and `peaceiris/actions-gh-pages` v3, all older majors (Node 20 actions run forced onto Node 24); each major bump is its own PR.
 
 ## Rules specific to this repo
 
 - **Issues and the board:** this repo's own work goes in its issues (working agreement §3 says where everything else goes); the project board is *Homelab*.
 - **`gh-pages` is build output**, written only by `publish.yml`; never edit or branch from it. The "Protect main" ruleset covers `main` only, so the workflow can push there.
 - **A new section** is a file in `_homepage/` with `order`, `status` and `section_title`; set `status: draft` to see it in development without publishing it.
+- **Only the site's own files are published:** Jekyll copies every path not starting with `_` or `.`, so a new top-level file or folder that isn't part of the page (docs, scripts, tooling) goes in `_config.yml`'s `exclude` in the same change.
 - **Data a section needs at build time** is fetched in `publish.yml`'s *Generate build info* step into a gitignored `_data/*.json`, never committed.
 
 ## Shared rules
