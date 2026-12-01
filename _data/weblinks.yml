@@ -1,12 +1,10 @@
-- name: Website
+- name: edwardjensen.net
   url: https://www.edwardjensen.net/
-  icon: globe
-- name: GitHub
-  url: https://github.com/edwardjensen
-  icon: github
 - name: LinkedIn
   url: https://www.linkedin.com/in/edwardjensen
-  icon: linkedin
-- name: RSS
+- name: Bluesky
+  url: https://bsky.app/profile/edwardjensen.net
+- name: GitHub
+  url: https://github.com/edwardjensen
+- name: RSS feed
   url: https://www.edwardjensen.net/feed.xml
-  icon: rss-fill

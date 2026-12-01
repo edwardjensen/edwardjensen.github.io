@@ -24,9 +24,8 @@ jobs:
         run: |
           echo "commit: ${{ github.sha }}" > ./_data/buildinfo.yml
           echo "build_id: ${{ github.run_id }}" >> ./_data/buildinfo.yml
-          curl -o _data/ejnet.json https://www.edwardjensen.net/feed.json
-          curl -o _data/github.json https://api.github.com/users/edwardjensen/repos
-          curl -o _data/microphotos.json https://micro.edwardjensen.net/photos/index.json
+          curl -fsSL -o _data/ejnet.json https://www.edwardjensen.net/feed.json
+          curl -fsSL -o _data/github.json "https://api.github.com/users/edwardjensen/repos?per_page=100"
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1.346.0

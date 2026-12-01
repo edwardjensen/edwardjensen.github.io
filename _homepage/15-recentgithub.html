@@ -1,15 +1,16 @@
 ---
 order: 15
-section_title: "Recent public GitHub contributions"
+section_title: "Recent public code"
 status: live
 ---
 
-{% assign github = site.data.github | where_exp: "gh", "gh.updated_at >= '2025-01-01'" | sort: "updated_at" | reverse %}
-<ul class="space-y-3 mt-3 mb-3">
+{% assign github = site.data.github | where: "fork", false | where: "archived", false | where_exp: "r", "r.name != 'edwardjensen' and r.name != 'edwardjensen.github.io'" | sort: "pushed_at" | reverse %}
+<ul class="flex flex-col gap-4">
 {% for repo in github limit: 5 %}
-    <li class="leading-4"><a href="{{ repo.html_url }}" target="_blank" class="font-semibold hover:underline dark:text-gray-200 hover:text-blue-500 hover:underline">{{ repo.name }}</a>
-    <span>{{ repo.description }}</span>
-    <span class="italic">(last updated {{ repo.updated_at | date: '%e %B %Y' }})</span>
+<li>
+<a href="{{ repo.html_url }}" class="font-sans font-semibold">{{ repo.name }}</a>
+{% if repo.description %}<span class="block leading-snug">{{ repo.description }}</span>{% endif %}
+<span class="meta">Updated {{ repo.pushed_at | date: "%-d %B %Y" }}</span>
 </li>
 {% endfor %}
 </ul>

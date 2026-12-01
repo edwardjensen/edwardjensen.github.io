@@ -1,14 +1,11 @@
 url: "https://edwardjensen.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 baseurl: "" # the subpath of your site, e.g. /blog
-title: "Edward Jensen says hello" # the name of your site, e.g. ACME Corp.
-description: "Edward Jensen is a leader at the intersection of information technology and nonprofit organizations."
+title: "Edward Jensen" # the name of your site, e.g. ACME Corp.
+description: "Edward Jensen is a nonprofit technology professional who writes about the intersection of technology and mission-driven impact work."
 
 plugins:
   - jekyll-postcss-v2
   - jekyll-seo-tag
-
-include:
-  - _redirects
 
 exclude:
   - package-lock.json
@@ -33,4 +30,5 @@ social:
   name: Edward Jensen
   links:
     - https://www.linkedin.com/in/edwardjensen/
+    - https://bsky.app/profile/edwardjensen.net
     - https://github.com/edwardjensen
