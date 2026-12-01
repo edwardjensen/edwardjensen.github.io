@@ -14,3 +14,12 @@ _site/
 
 # Development data
 _data/*.json
+
+# From github-baselines (.gitignore.baseline)
+.env
+.env.*
+!.env.example
+!.env.*.example
+.claude/settings.local.json
+updates/
+*.code-workspace
